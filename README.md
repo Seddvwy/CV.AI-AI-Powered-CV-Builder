@@ -17,7 +17,7 @@ A full-stack Flask application for building and maintaining professional LaTeX C
 cv_builder/
 ├── app.py              # Flask routes and API
 ├── cv_engine.py        # Data model, LaTeX renderer, PDF compiler, storage
-├── ai_engine.py        # Claude API integration for chat and parsing
+├── ai_engine.py        # API integration for chat and parsing
 ├── seed_test.py        # Test script (runs your CV through the system)
 │
 ├── latex_templates/
