@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}CV.AI — Build Your Resume{% endblock %}
+
+{% block content %}
+<div class="landing">
+  <div class="landing-hero">
+    <div class="hero-tag">AI-POWERED · LATEX · PDF</div>
+    <h1 class="hero-title">Build a CV that<br><span class="hero-accent">actually compiles.</span></h1>
+    <p class="hero-sub">Conversational CV builder with LaTeX output and direct PDF compilation. No Overleaf needed.</p>
+
+    <div class="mode-cards">
+      <form method="POST" action="/new">
+        <input type="hidden" name="mode" value="build">
+        <button type="submit" class="mode-card mode-card--build">
+          <div class="mode-icon">✦</div>
+          <div class="mode-info">
+            <div class="mode-name">Build from scratch</div>
+            <div class="mode-desc">Chat with AI to build your CV section by section</div>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+      </form>
+
+      <form method="POST" action="/new">
+        <input type="hidden" name="mode" value="update">
+        <button type="submit" class="mode-card mode-card--update">
+          <div class="mode-icon">⬆</div>
+          <div class="mode-info">
+            <div class="mode-name">Update existing CV</div>
+            <div class="mode-desc">Upload your LaTeX CV and describe what changed</div>
+          </div>
+          <div class="mode-arrow">→</div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  {% if sessions %}
+  <div class="sessions-panel">
+    <div class="sessions-header">
+      <span class="sessions-label">SAVED SESSIONS</span>
+      <span class="sessions-count">{{ sessions|length }}</span>
+    </div>
+    <div class="sessions-list">
+      {% for s in sessions %}
+      <a href="/load/{{ s.id }}" class="session-row">
+        <div class="session-name">{{ s.name or 'Unnamed CV' }}</div>
+        <div class="session-meta">
+          <span class="session-id">{{ s.id }}</span>
+          {% if s.updated_at %}
+          <span class="session-date">{{ s.updated_at[:10] }}</span>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

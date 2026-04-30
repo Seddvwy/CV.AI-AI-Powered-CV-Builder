@@ -1,0 +1,122 @@
+{% set cv = cv %}
+<div class="cv-doc">
+
+  <!-- Header -->
+  <div class="cv-header">
+    <h1 class="cv-name">{{ cv.name or 'Your Name' }}</h1>
+    <div class="cv-contact">
+      {% if cv.email %}<span>{{ cv.email }}</span>{% endif %}
+      {% if cv.phone %}<span>{{ cv.phone }}</span>{% endif %}
+      {% if cv.location %}<span>{{ cv.location }}</span>{% endif %}
+      {% if cv.linkedin %}<a href="https://{{ cv.linkedin }}" target="_blank">LinkedIn</a>{% endif %}
+      {% if cv.github %}<a href="https://{{ cv.github }}" target="_blank">GitHub</a>{% endif %}
+      {% if cv.website %}<a href="{{ cv.website }}" target="_blank">Portfolio</a>{% endif %}
+    </div>
+  </div>
+
+  {% if cv.summary %}
+  <div class="cv-section">
+    <div class="cv-section-title">Summary</div>
+    <div class="cv-section-body">{{ cv.summary }}</div>
+  </div>
+  {% endif %}
+
+  {% if cv.experience %}
+  <div class="cv-section">
+    <div class="cv-section-title">Experience</div>
+    {% for exp in cv.experience %}
+    <div class="cv-item">
+      <div class="cv-item-header">
+        <div>
+          <span class="cv-item-title">{{ exp.title }}</span>
+          <span class="cv-item-company"> · {{ exp.company }}</span>
+          {% if exp.location %}<span class="cv-item-location"> · {{ exp.location }}</span>{% endif %}
+        </div>
+        <div class="cv-item-date">{{ exp.start }}{% if exp.start and exp.end %} – {% endif %}{{ exp.end }}</div>
+      </div>
+      {% if exp.bullets %}
+      <ul class="cv-bullets">
+        {% for b in exp.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if cv.projects %}
+  <div class="cv-section">
+    <div class="cv-section-title">Projects</div>
+    {% for proj in cv.projects %}
+    <div class="cv-item">
+      <div class="cv-item-header">
+        <div>
+          {% if proj.url %}<a href="{{ proj.url }}" class="cv-item-title cv-link" target="_blank">{{ proj.name }}</a>{% else %}<span class="cv-item-title">{{ proj.name }}</span>{% endif %}
+          {% if proj.tech %}<span class="cv-item-tech"> | {{ proj.tech }}</span>{% endif %}
+        </div>
+      </div>
+      {% if proj.bullets %}
+      <ul class="cv-bullets">
+        {% for b in proj.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if cv.education %}
+  <div class="cv-section">
+    <div class="cv-section-title">Education</div>
+    {% for edu in cv.education %}
+    <div class="cv-item">
+      <div class="cv-item-header">
+        <div>
+          <span class="cv-item-title">{{ edu.degree }}</span>
+          <span class="cv-item-company"> · {{ edu.school }}</span>
+        </div>
+        <div class="cv-item-date">{{ edu.start }}{% if edu.start and edu.end %} – {% endif %}{{ edu.end }}</div>
+      </div>
+      {% if edu.gpa or edu.notes %}
+      <div class="cv-edu-note">
+        {% if edu.gpa %}GPA: {{ edu.gpa }}{% endif %}
+        {% if edu.notes %}{% if edu.gpa %} · {% endif %}{{ edu.notes }}{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if cv.skills %}
+  <div class="cv-section">
+    <div class="cv-section-title">Skills</div>
+    <div class="cv-skills-grid">
+      {% for category, items in cv.skills.items() %}
+      <div class="cv-skill-row">
+        <span class="cv-skill-cat">{{ category }}:</span>
+        <span class="cv-skill-items">{{ items | join(', ') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if cv.certifications %}
+  <div class="cv-section">
+    <div class="cv-section-title">Certifications</div>
+    {% for cert in cv.certifications %}
+    <div class="cv-item">
+      <div class="cv-item-header">
+        <div>
+          {% if cert.url %}<a href="{{ cert.url }}" class="cv-link" target="_blank">{{ cert.name }}</a>{% else %}{{ cert.name }}{% endif %}
+          {% if cert.issuer %}<span class="cv-item-company"> · {{ cert.issuer }}</span>{% endif %}
+        </div>
+        {% if cert.date %}<div class="cv-item-date">{{ cert.date }}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>

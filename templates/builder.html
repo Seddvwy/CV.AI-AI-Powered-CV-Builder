@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}CV Builder — {{ cv.name or 'New CV' }}{% endblock %}
+
+{% block content %}
+<div class="builder-layout">
+
+  <!-- ── LEFT: CHAT PANEL ──────────────────────────────────────────────── -->
+  <aside class="chat-panel">
+    <div class="chat-header">
+      <div class="chat-mode-badge {% if mode == 'update' %}badge--update{% endif %}">
+        {% if mode == 'update' %}⬆ Update Mode{% else %}✦ Build Mode{% endif %}
+      </div>
+      <div class="session-pill">{{ session_id }}</div>
+    </div>
+
+    {% if mode == 'update' %}
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">📄</div>
+      <div class="upload-text">Drop your <strong>.tex</strong> CV here or click to upload</div>
+      <input type="file" id="latexUpload" accept=".tex" style="display:none">
+      <div class="upload-status" id="uploadStatus"></div>
+    </div>
+    {% endif %}
+
+    <div class="messages" id="messages">
+      <div class="msg msg--ai">
+        <div class="msg-bubble">
+          {% if mode == 'build' %}
+            Hello! I'm your AI CV assistant. Let's build your CV together. <br><br>
+            To start — what's your <strong>full name</strong>?
+          {% else %}
+            Welcome to Update Mode! 
+            {% if cv.name %}
+              I can see you have a CV for <strong>{{ cv.name }}</strong> loaded.
+            {% else %}
+              Please upload your <strong>.tex</strong> CV file above, then tell me what you'd like to update.
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <textarea id="chatInput" class="chat-input" placeholder="Type your message..." rows="1"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── CENTER: CV PREVIEW ────────────────────────────────────────────── -->
+  <main class="cv-preview-panel">
+    <div class="preview-toolbar">
+      <div class="toolbar-left">
+        <span class="preview-label">LIVE PREVIEW</span>
+        <div class="tab-group">
+          <button class="tab-btn tab-active" onclick="switchTab('rendered')">Rendered</button>
+          <button class="tab-btn" onclick="switchTab('latex')">LaTeX Source</button>
+          <button class="tab-btn" onclick="switchTab('json')">JSON Data</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="compile-btn" onclick="compilePDF()" id="compileBtn">
+          <span class="compile-icon">⬇</span> Download PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Rendered CV view -->
+    <div id="tab-rendered" class="tab-content tab-content--active">
+      <div class="cv-render" id="cvRender">
+        {% include "cv_render.html" %}
+      </div>
+    </div>
+
+    <!-- LaTeX source view -->
+    <div id="tab-latex" class="tab-content" style="display:none">
+      <div class="code-toolbar">
+        <button onclick="copyLatex()" class="code-btn">Copy LaTeX</button>
+        <button onclick="refreshLatex()" class="code-btn">Refresh</button>
+      </div>
+      <pre class="latex-source" id="latexSource">Loading...</pre>
+    </div>
+
+    <!-- JSON data view -->
+    <div id="tab-json" class="tab-content" style="display:none">
+      <pre class="json-source" id="jsonSource">{{ cv | tojson(indent=2) }}</pre>
+    </div>
+  </main>
+
+  <!-- ── RIGHT: QUICK EDIT PANEL ──────────────────────────────────────── -->
+  <aside class="edit-panel">
+    <div class="edit-header">QUICK EDIT</div>
+
+    <div class="edit-section">
+      <div class="edit-section-title">Contact</div>
+      <input class="edit-input" id="e-name" placeholder="Full Name" value="{{ cv.name or '' }}">
+      <input class="edit-input" id="e-email" placeholder="Email" value="{{ cv.email or '' }}">
+      <input class="edit-input" id="e-phone" placeholder="Phone" value="{{ cv.phone or '' }}">
+      <input class="edit-input" id="e-location" placeholder="Location" value="{{ cv.location or '' }}">
+      <input class="edit-input" id="e-linkedin" placeholder="LinkedIn (path only)" value="{{ cv.linkedin or '' }}">
+      <input class="edit-input" id="e-github" placeholder="GitHub (path only)" value="{{ cv.github or '' }}">
+    </div>
+
+    <div class="edit-section">
+      <div class="edit-section-title">Summary</div>
+      <textarea class="edit-input edit-textarea" id="e-summary" placeholder="Professional summary...">{{ cv.summary or '' }}</textarea>
+    </div>
+
+    <div class="edit-section edit-section--counts">
+      <div class="count-row">
+        <span>Experience</span><span class="count-badge">{{ cv.experience|length }}</span>
+      </div>
+      <div class="count-row">
+        <span>Projects</span><span class="count-badge">{{ cv.projects|length }}</span>
+      </div>
+      <div class="count-row">
+        <span>Education</span><span class="count-badge">{{ cv.education|length }}</span>
+      </div>
+      <div class="count-row">
+        <span>Skill Groups</span><span class="count-badge">{{ cv.skills|length }}</span>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveEdits()">Save Edits</button>
+
+    <div class="compile-section">
+      <div class="edit-section-title">Compile PDF</div>
+      <select class="edit-input" id="templateSelect">
+        <option value="modern">Modern Template</option>
+        <option value="seddawy">Seddawy Template</option>
+      </select>
+      <button class="compile-btn-full" onclick="compilePDF()">
+        ⬇ Compile & Download PDF
+      </button>
+    </div>
+
+    <div id="compileStatus" class="compile-status"></div>
+  </aside>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+{% endblock %}

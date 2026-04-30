@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+% Colors
+\definecolor{accent}{HTML}{2D3748}
+\definecolor{highlight}{HTML}{3182CE}
+\definecolor{subtle}{HTML}{718096}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ── HEADER ──────────────────────────────────────────────────────────────────
+{\LARGE\bfseries\color{accent} {{NAME}} }
+
+\vspace{4pt}
+\textcolor{subtle}{
+  {{EMAIL}} \quad|\quad {{PHONE}} \quad|\quad {{LOCATION}}
+  {{#LINKEDIN}}\quad|\quad \href{https://{{LINKEDIN}}}{LinkedIn}{{/LINKEDIN}}
+  {{#GITHUB}}\quad|\quad \href{https://{{GITHUB}}}{GitHub}{{/GITHUB}}
+  {{#WEBSITE}}\quad|\quad \href{{{WEBSITE}}}{Portfolio}{{/WEBSITE}}
+}
+
+% ── SUMMARY ─────────────────────────────────────────────────────────────────
+{{#SUMMARY}}
+\section{Professional Summary}
+{{SUMMARY}}
+{{/SUMMARY}}
+
+% ── EXPERIENCE ──────────────────────────────────────────────────────────────
+{{#EXPERIENCE}}
+\section{Experience}
+{{EXPERIENCE_ITEMS}}
+{{/EXPERIENCE}}
+
+% ── PROJECTS ────────────────────────────────────────────────────────────────
+{{#PROJECTS}}
+\section{Projects}
+{{PROJECT_ITEMS}}
+{{/PROJECTS}}
+
+% ── EDUCATION ───────────────────────────────────────────────────────────────
+{{#EDUCATION}}
+\section{Education}
+{{EDUCATION_ITEMS}}
+{{/EDUCATION}}
+
+% ── SKILLS ──────────────────────────────────────────────────────────────────
+{{#SKILLS}}
+\section{Skills}
+{{SKILLS_CONTENT}}
+{{/SKILLS}}
+
+% ── CERTIFICATIONS ──────────────────────────────────────────────────────────
+{{#CERTIFICATIONS}}
+\section{Certifications}
+{{CERT_ITEMS}}
+{{/CERTIFICATIONS}}
+
+\end{document}

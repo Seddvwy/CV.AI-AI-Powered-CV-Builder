@@ -1,0 +1,133 @@
+{
+  "name": "Mohamed Magdy",
+  "email": "itsmohamedmagdy55@gmail.com",
+  "phone": "+201010710134",
+  "location": "",
+  "linkedin": "https://www.linkedin.com/in/seddawy/",
+  "github": "https://github.com/Seddvwy",
+  "website": "",
+  "summary": "",
+  "experience": [
+    {
+      "title": "Data Scientist",
+      "company": "OpenAI Integration Project, Upwork",
+      "location": "",
+      "start": "Mar 2025",
+      "end": "Apr 2025",
+      "bullets": [
+        "Architected and deployed real-time conversational AI web application using OpenAI GPT-4o-mini and WebRTC technology, handling 500+ concurrent users with sub-2 second response time optimization.",
+        "Delivered browser-compatible solution, increasing client engagement by 150% through seamless user experience.",
+        "Managed end-to-end project lifecycle from requirements gathering to production deployment within tight deadlines."
+      ]
+    },
+    {
+      "title": "IBM Data Science Intern",
+      "company": "NTI",
+      "location": "",
+      "start": "May 2024",
+      "end": "Oct 2024",
+      "bullets": [
+        "Completed IBM Data Scientist track in Python, enhancing skills in data analysis, machine learning, and data visualization."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Stock Market Predictor & Trading Simulator",
+      "url": "https://github.com/Seddvwy/Your-Stock",
+      "tech": "Flutter, LSTM, Gradient Boosting",
+      "bullets": [
+        "Built Flutter mobile app with real-time stock prediction achieving 65% accuracy using LSTM and Gradient Boosting algorithms",
+        "Integrated live market feeds and breaking news APIs serving 200+ beta users with real-time insights"
+      ]
+    },
+    {
+      "name": "Medical AI Chatbot | RAG-Powered Clinical Q&A System",
+      "url": "https://github.com/Seddvwy/MediQ-RAG-Powered-Medical-Chatbot",
+      "tech": "Python, LangChain, OpenAI, Pinecone, Flask, RAG",
+      "bullets": [
+        "Built an end-to-end conversational medical assistant using Retrieval-Augmented Generation (RAG)",
+        "Integrated LangChain for orchestration, Pinecone as a vector store for semantic document retrieval, and a large language model (LLM) for context-aware response generation"
+      ]
+    },
+    {
+      "name": "AI-Powered Sudoku Solver",
+      "url": "https://github.com/Seddvwy/Sudoku-Solver",
+      "tech": "",
+      "bullets": [
+        "Created intelligent game application with intuitive GUI solving complex puzzles in under 3 seconds",
+        "Developed comprehensive testing suite ensuring 100% solve rate across various difficulty levels"
+      ]
+    },
+    {
+      "name": "Arabian Music Lyrics Generator - Mini GPT Model",
+      "url": "",
+      "tech": "",
+      "bullets": [
+        "Developed custom mini GPT model specialized in generating authentic Arabian song lyrics",
+        "Achieved 85% coherence score in generated lyrics while maintaining genre-specific artistic nuances and cultural authenticity"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS in Computer Science & Artificial Intelligence",
+      "school": "Helwan University",
+      "location": "",
+      "start": "Sept 2019",
+      "end": "Jun 2023",
+      "gpa": "",
+      "notes": ""
+    }
+  ],
+  "skills": {
+    "Data Science & Machine Learning": [
+      "Data Wrangling",
+      "Data Analysis & Visualization",
+      "Machine Learning",
+      "Deep Learning",
+      "IBM Data Scientist track"
+    ],
+    "Programming & Tools": [
+      "Streamlit",
+      "Scikit-learn",
+      "Pandas",
+      "TensorFlow",
+      "PyTorch",
+      "Matplotlib",
+      "Seaborn",
+      "Tableau",
+      "Hibernate",
+      "SQL",
+      "Jupyter",
+      "Plotly",
+      "Python",
+      "NumPy",
+      "Maven",
+      "Keras"
+    ],
+    "Backend Frameworks": [
+      "Django",
+      "Flask",
+      "Spring Boot",
+      "REST APIs"
+    ],
+    "Key Concepts": [
+      "Microservices Architecture",
+      "Data Modeling",
+      "Software Development Lifecycle (SDLC)",
+      "Data Warehousing",
+      "Agile Methodologies",
+      "Database Optimization",
+      "API Development",
+      "Git & GitHub"
+    ],
+    "Cloud & AI": [
+      "OpenAI",
+      "WebRTC",
+      "LangChain"
+    ]
+  },
+  "certifications": [],
+  "updated_at": "2026-04-30T08:30:37.837286"
+}

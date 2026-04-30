@@ -1,0 +1,130 @@
+{
+  "name": "Mohamed Magdy El Seddawy",
+  "email": "itsmohamedmagdy55@gmail.com",
+  "phone": "+201551557585",
+  "location": "",
+  "linkedin": "in/seddawy",
+  "github": "Seddvwy",
+  "website": "",
+  "summary": "",
+  "experience": [
+    {
+      "title": "Data Scientist | OpenAI Integration Project",
+      "company": "Upwork",
+      "location": "",
+      "start": "Mar 2025",
+      "end": "Apr 2025",
+      "bullets": [
+        "Architected and deployed real-time conversational AI web application using OpenAI GPT-4o-mini and WebRTC technology handling 500+ concurrent users with sub-2 second response time optimization.",
+        "Delivered browser-compatible solution increasing client engagement by 150% through seamless user experience.",
+        "Managed end-to-end project lifecycle from requirements gathering to production deployment within tight deadlines."
+      ]
+    },
+    {
+      "title": "IBM Data science internship",
+      "company": "NTI",
+      "location": "",
+      "start": "May 2024",
+      "end": "Oct 2024",
+      "bullets": [
+        "Completed IBM Data Scientist track in Python, SQL, and R, analyzing large datasets with ML tools and gaining skills in BI, communication, and soft skills."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Stock Market Predictor & Trading Simulator",
+      "url": "https://github.com/Seddvwy/Your-Stock",
+      "tech": "Flutter, LSTM, Gradient Boosting",
+      "bullets": [
+        "Built Flutter mobile app with real-time stock prediction achieving 65% accuracy using LSTM and Gradient Boosting algorithms processing 50K+ historical data points with automated feature engineering and hyperparameter tuning optimization.",
+        "Integrated live market feeds and breaking news APIs serving 200+ beta users with real-time insights, enabling users to simulate trading strategies with 15% improved decision accuracy."
+      ]
+    },
+    {
+      "name": "Arabian Music Lyrics Generator - Mini GPT Model",
+      "url": "",
+      "tech": "GPT",
+      "bullets": [
+        "Developed custom mini GPT model specialized in generating authentic Arabian song lyrics across multiple music genres.",
+        "Curated and preprocessed dataset of 10,000+ Arabian lyrics, implementing advanced tokenization and cultural context preservation.",
+        "Achieved 85% coherence score in generated lyrics while maintaining genre-specific artistic nuances and cultural authenticity, creating AI tool for music producers and artists to generate culturally-aware Arabian lyrics with genre specificity."
+      ]
+    },
+    {
+      "name": "Medical AI Chatbot | RAG-Powered Clinical Q&A System",
+      "url": "https://github.com/Seddvwy/MediQ-RAG-Powered-Medical-Chatbot",
+      "tech": "Python, LangChain, OpenAI, Pinecone, Flask, RAG",
+      "bullets": [
+        "Built an end-to-end conversational medical assistant using Retrieval-Augmented Generation (RAG) to answer clinical queries grounded in domain-specific knowledge.",
+        "Integrated LangChain for orchestration, Pinecone as a vector store for semantic document retrieval, and a large language model (LLM) for context-aware response generation.",
+        "Deployed the system via a Flask REST API, enabling real-time inference with accurate, source-backed medical answers."
+      ]
+    },
+    {
+      "name": "AI-Powered Sudoku Solver",
+      "url": "https://github.com/Seddvwy/Sudoku-Solver",
+      "tech": "",
+      "bullets": [
+        "Created intelligent game application with intuitive GUI solving complex puzzles in under 3 seconds.",
+        "Implemented advanced algorithms and optimization techniques for real-time performance and user engagement.",
+        "Developed comprehensive testing suite ensuring 100% solve rate across various difficulty levels."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BS in Computer Science & Artificial intelligence",
+      "school": "Helwan University",
+      "location": "",
+      "start": "Sept 2019",
+      "end": "Jun 2023",
+      "gpa": "",
+      "notes": ""
+    }
+  ],
+  "skills": {
+    "Data Science & Machine Learning": [
+      "Data Analysis & Visualization",
+      "Data Wrangling",
+      "ML",
+      "DL"
+    ],
+    "Programming & Tools": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "TensorFlow",
+      "Keras",
+      "PyTorch",
+      "Streamlit",
+      "Maven",
+      "Hibernate",
+      "Jupyter",
+      "Matplotlib",
+      "Seaborn",
+      "Plotly",
+      "Tableau"
+    ],
+    "Backend Frameworks": [
+      "Spring Boot",
+      "Django",
+      "Flask",
+      "REST APIs"
+    ],
+    "Key Concepts": [
+      "API Development",
+      "Microservices Architecture",
+      "Database Optimization",
+      "DataWarehousing",
+      "Data Modeling",
+      "Software Development Lifecycle (SDLC)",
+      "Agile Methodologies",
+      "Git & GitHub"
+    ]
+  },
+  "certifications": [],
+  "updated_at": "2026-04-30T06:46:52.508300"
+}

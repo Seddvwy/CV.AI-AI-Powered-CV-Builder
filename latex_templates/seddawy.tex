@@ -1,0 +1,219 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 0, 0}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={{{NAME}}},
+    pdfauthor={{{NAME}}},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+% Ensure ATS parsable output:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+% save the original href command:
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{20 pt}{25 pt}\selectfont \textbf{{{NAME}}}
+
+        \vspace{5 pt}
+
+        \normalsize
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:{{EMAIL}}}{\textbf{{{EMAIL}}}}}%
+        {{#PHONE}}\kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{tel:{{PHONE}}}{\textbf{{{PHONE}}}}}%{{/PHONE}}
+        {{#LINKEDIN}}\kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://{{LINKEDIN}}}{\textbf{{{LINKEDIN}}}}}%{{/LINKEDIN}}
+        {{#GITHUB}}\kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://{{GITHUB}}}{\textbf{{{GITHUB}}}}}%{{/GITHUB}}
+        {{#WEBSITE}}\kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{{{WEBSITE}}}{\textbf{Portfolio}}}%{{/WEBSITE}}
+    \end{header}
+
+    \vspace{5 pt - 0.3 cm}
+
+    {{#SUMMARY}}
+    \section{Professional Summary}
+        \begin{onecolentry}
+            {{SUMMARY}}
+        \end{onecolentry}
+        \vspace{0.2 cm}
+    {{/SUMMARY}}
+
+    {{#EDUCATION}}
+    \vspace{0.001 cm}
+    \section{Education}
+
+{{EDUCATION_ITEMS}}
+
+    {{/EDUCATION}}
+
+    {{#EXPERIENCE}}
+    \vspace{0.001 cm}
+    \section{Experience}
+
+{{EXPERIENCE_ITEMS}}
+
+    {{/EXPERIENCE}}
+
+    {{#PROJECTS}}
+    \vspace{0.001 cm}
+    \section{Projects}
+
+{{PROJECT_ITEMS}}
+
+    {{/PROJECTS}}
+
+    {{#SKILLS}}
+    \vspace{0.20 cm}
+    \section{Technical Skills}
+
+{{SKILLS_CONTENT}}
+
+    {{/SKILLS}}
+
+    {{#CERTIFICATIONS}}
+    \vspace{0.001 cm}
+    \section{Certifications}
+
+{{CERT_ITEMS}}
+
+    {{/CERTIFICATIONS}}
+
+\end{document}
