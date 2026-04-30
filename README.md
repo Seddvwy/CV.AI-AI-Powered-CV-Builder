@@ -42,15 +42,6 @@ cv_builder/
 
 ```bash
 # Install dependencies
-pip install flask anthropic
-
-# Ensure pdflatex is installed
-sudo apt install texlive-latex-recommended texlive-fonts-recommended  # Ubuntu/Debian
-brew install --cask basictex  # macOS
-
-# Set your Anthropic API key
-export ANTHROPIC_API_KEY=sk-ant-...
-
 # Run
 cd cv_builder
 python app.py
